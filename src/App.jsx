@@ -815,6 +815,56 @@ export default function App() {
 
       </section>
 
+      {/* SEPARATE SECTION: Research — OSF Preregistration (standalone section, not part of Selected Work or the video list) */}
+      <section id="research" className="max-w-6xl w-full mx-auto px-6 py-16 border-b border-slate-800/60 gsap-reveal opacity-0 translate-y-10">
+        <div className="space-y-2 mb-10">
+          <div className="section-label"><b>RESEARCH</b> OSF Preregistration</div>
+          <h2 className="section-title text-3xl md:text-5xl text-white">Research</h2>
+          <p className="text-slate-300 text-sm max-w-md">A preregistered benchmark experiment — the plan is public before the results exist.</p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6">
+          <div className="group relative rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-neon-500 to-neon-600 rounded-2xl blur opacity-20 group-hover:opacity-70 transition duration-500"></div>
+            <div className="relative p-7 rounded-2xl bg-slate-900/90 border border-slate-800 group-hover:border-neon-500/50 flex flex-col justify-between gap-5 h-full">
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-mono text-neon-400 font-bold uppercase tracking-wider">OSF Registries</span>
+                  <span className="text-[10px] font-mono bg-neon-500/10 text-neon-400 px-2.5 py-1 rounded border border-neon-500/30">Preregistered · Dec 6, 2026</span>
+                </div>
+                <h3 className="font-heading text-xl font-bold text-white group-hover:text-neon-300 transition-colors">
+                  Proactive Constraint Enforcement for Autonomous Agents — OSF Preregistration
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Preregistered benchmark experiment (OSF, Dec 2026): deterministic JSON-schema validation + finite state-machine layer between LLM agent action outputs and execution APIs, compared against vanilla ReAct and Reflexion-style recovery on the BFCL v3 multi-turn suite (200 tasks, 1,800 runs).
+                </p>
+                <p className="text-xs font-mono text-slate-400 leading-relaxed">
+                  Iqbal, S. (2026, December 6). Proactive Constraint Enforcement for Autonomous Agents. https://doi.org/10.17605/OSF.IO/XK6AY
+                </p>
+              </div>
+              <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between flex-wrap gap-3">
+                <a
+                  href="https://osf.io/xk6ay"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-neon-400 hover:text-neon-300 transition-colors"
+                >
+                  View on OSF ↗
+                </a>
+                <a
+                  href="https://doi.org/10.17605/OSF.IO/XK6AY"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[10px] font-mono text-slate-400 hover:text-neon-300 transition-colors"
+                >
+                  DOI: 10.17605/OSF.IO/XK6AY ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Video Breakdowns & Architecture Walkthroughs */}
       <VideoBreakdowns videos={videos} />
 
