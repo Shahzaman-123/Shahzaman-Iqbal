@@ -135,17 +135,17 @@ export default function DeconstructionSequence() {
     <section
       id="deconstruction"
       ref={sectionRef}
-      className="blueprint-grid relative overflow-hidden border-b border-slate-800/60 bg-[#050505]"
+      className="blueprint-grid relative overflow-hidden border-b border-slate-200 bg-white"
     >
       <div className="relative max-w-6xl w-full mx-auto px-6 pt-16 pb-8">
         <div className="space-y-2">
           <div className="section-label">
             <b>INTERLUDE</b> How It Works
           </div>
-          <h2 className="section-title text-3xl md:text-5xl text-white">
+          <h2 className="section-title text-3xl md:text-5xl text-slate-900">
             Taken Apart. Then Reborn.
           </h2>
-          <p className="text-slate-300 text-sm max-w-lg">
+          <p className="text-slate-600 text-sm max-w-lg">
             Every system has five parts. Scroll to pull it apart — then watch it come back together.
           </p>
         </div>
@@ -161,7 +161,7 @@ export default function DeconstructionSequence() {
           {/* Red glow behind the reassembled chain. */}
           <div
             className="decon-glow absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[55%] rounded-full pointer-events-none opacity-0 hidden md:block"
-            style={{ background: "radial-gradient(ellipse, rgba(255,42,42,0.16), transparent 65%)" }}
+            style={{ background: "radial-gradient(ellipse, rgba(37,99,235,0.16), transparent 65%)" }}
             aria-hidden="true"
           />
 
@@ -171,7 +171,7 @@ export default function DeconstructionSequence() {
               <div className="font-mono text-[11px] tracking-[0.3em] text-neon-400 uppercase">
                 01 / Taken Apart
               </div>
-              <div className="text-slate-300 text-xs mt-1">
+              <div className="text-slate-600 text-xs mt-1">
                 Five parts. Every part has a job.
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function DeconstructionSequence() {
               <div className="font-mono text-[11px] tracking-[0.3em] text-neon-400 uppercase">
                 02 / Reborn
               </div>
-              <div className="text-slate-300 text-xs mt-1">
+              <div className="text-slate-600 text-xs mt-1">
                 Back together — one system, working on its own.
               </div>
             </div>
@@ -194,13 +194,13 @@ export default function DeconstructionSequence() {
           <div className="relative flex flex-col md:flex-row items-stretch md:items-center gap-0">
             {NODES.map((node, i) => (
               <div key={node.number} className="contents">
-                <div className="decon-chip relative shrink-0 w-full md:w-[168px] rounded-xl border border-slate-700/80 bg-[#0a0a0a]/90 backdrop-blur px-4 py-3.5 shadow-[0_0_24px_rgba(0,0,0,0.6)] will-change-transform">
+                <div className="decon-chip relative shrink-0 w-full md:w-[168px] rounded-xl border border-slate-300 bg-white/95 backdrop-blur px-4 py-3.5 shadow-[0_0_24px_rgba(15,23,42,0.12)] will-change-transform">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] font-bold text-neon-400">{node.number}</span>
-                    <span className="font-mono text-[10px] text-slate-400">{node.latency}</span>
+                    <span className="font-mono text-[10px] text-slate-500">{node.latency}</span>
                   </div>
-                  <div className="text-white font-semibold text-sm mt-1.5 leading-tight">{node.name}</div>
-                  <div className="font-mono text-[10px] text-slate-300 mt-0.5">{node.sub}</div>
+                  <div className="text-slate-900 font-semibold text-sm mt-1.5 leading-tight">{node.name}</div>
+                  <div className="font-mono text-[10px] text-slate-600 mt-0.5">{node.sub}</div>
                   <div className="mt-2.5 h-px bg-gradient-to-r from-neon-400/70 to-transparent" />
                 </div>
                 {i < NODES.length - 1 && (
@@ -215,16 +215,16 @@ export default function DeconstructionSequence() {
 
           {/* Floating spec callouts — visible while exploded (desktop only). */}
           <div className="relative h-10 mt-6 hidden md:block" aria-hidden="true">
-            <span className="decon-spec absolute left-[4%] top-0 font-mono text-[11px] text-neon-300 opacity-0">
+            <span className="decon-spec absolute left-[4%] top-0 font-mono text-[11px] text-neon-600 opacity-0">
               12ms — entry
             </span>
-            <span className="decon-spec absolute left-[26%] top-6 font-mono text-[11px] text-neon-300 opacity-0">
+            <span className="decon-spec absolute left-[26%] top-6 font-mono text-[11px] text-neon-600 opacity-0">
               185ms — the AI thinks
             </span>
-            <span className="decon-spec absolute left-[48%] top-0 font-mono text-[11px] text-neon-300 opacity-0">
+            <span className="decon-spec absolute left-[48%] top-0 font-mono text-[11px] text-neon-600 opacity-0">
               340ms — the call
             </span>
-            <span className="decon-spec absolute left-[88%] top-6 font-mono text-[11px] text-neon-300 opacity-0">
+            <span className="decon-spec absolute left-[88%] top-6 font-mono text-[11px] text-neon-600 opacity-0">
               85ms — synced
             </span>
           </div>
@@ -234,12 +234,12 @@ export default function DeconstructionSequence() {
             className="decon-reborn-word relative mt-2 md:mt-4 text-center opacity-0 hidden md:block select-none"
             aria-hidden="true"
           >
-            <span className="font-heading uppercase leading-none text-[clamp(64px,10vw,150px)] text-transparent [-webkit-text-stroke:1.5px_rgba(255,42,42,0.55)]">
+            <span className="font-heading uppercase leading-none text-[clamp(64px,10vw,150px)] text-transparent [-webkit-text-stroke:1.5px_rgba(37,99,235,0.55)]">
               Reborn.
             </span>
           </div>
 
-          <p className="relative text-center font-mono text-[10px] tracking-[0.3em] text-slate-400 uppercase mt-6 hidden md:block">
+          <p className="relative text-center font-mono text-[10px] tracking-[0.3em] text-slate-500 uppercase mt-6 hidden md:block">
             Scroll — the workflow comes apart, then back together
           </p>
         </div>

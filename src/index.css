@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
-/* Cinematic Deconstruction redesign — single site accent, vivid red
-   #FF2A2A on near-black #050505, with blueprint-grid overlays.
+/* Light professional theme — single site accent, professional blue
+   #2563eb on white / #f8fafc, with subtle blueprint-grid overlays.
    All accent utilities across the site use the `neon-*` scale so the
-   whole site reads as one theme (no green/cyan/blue/category colours). */
+   whole site reads as one theme (no red/green/cyan category colours).
+   Scale is a proper blue ramp: 400 is the core accent, 500/600 are the
+   button/gradient depths, 300 is kept for borders and large display
+   text only (small text uses 600 for contrast). */
 @theme {
-  --color-neon-200: #ffd6d6;
-  --color-neon-300: #ff9a9a;
-  --color-neon-400: #ff2a2a;
-  --color-neon-500: #e60000;
-  --color-neon-600: #b30000;
-  --color-neon-700: #8a0000;
-  --color-neon-800: #660000;
-  --color-neon-950: #330000;
+  --color-neon-200: #dbeafe;
+  --color-neon-300: #60a5fa;
+  --color-neon-400: #2563eb;
+  --color-neon-500: #1d4ed8;
+  --color-neon-600: #1e40af;
+  --color-neon-700: #1e3a8a;
+  --color-neon-800: #172554;
+  --color-neon-950: #0b1e4b;
 
   /* Cinematic editorial type: oversized condensed caps for headlines,
      handwritten script for the hero intro line. */

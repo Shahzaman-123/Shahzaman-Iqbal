@@ -145,10 +145,10 @@ export default function WorkflowPipelineVisualizer() {
   return (
     <div className="space-y-6">
       {/* Simulation Trigger Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-neon-400 animate-pulse"></span>
-          <span className="text-xs font-mono text-slate-300">
+          <span className="text-xs font-mono text-slate-600">
             System status: <span className="text-neon-400 font-bold">Working — nothing gets lost</span>
           </span>
         </div>
@@ -156,11 +156,11 @@ export default function WorkflowPipelineVisualizer() {
         <button
           onClick={handleSimulateRun}
           disabled={isSimulating}
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-neon-500 to-neon-600 hover:from-neon-400 hover:to-neon-500 disabled:opacity-50 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-[0_0_20px_rgba(255, 42, 42,0.3)] hover:scale-105"
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-neon-500 to-neon-600 hover:from-neon-400 hover:to-neon-500 disabled:opacity-50 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-[0_0_20px_rgba(37, 99, 235,0.3)] hover:scale-105"
         >
           {isSimulating ? (
             <>
-              <span className="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+              <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
               <span>Step {simulatedIndex + 1} of 5...</span>
             </>
           ) : (
@@ -183,8 +183,8 @@ export default function WorkflowPipelineVisualizer() {
               onClick={() => setActiveNodeId(node.id)}
               className={`p-4 rounded-xl text-left border transition-all duration-300 relative group overflow-hidden ${
                 isSelected || isCurrentlySimulating
-                  ? "bg-slate-900 border-neon-400 shadow-[0_0_25px_rgba(255, 42, 42,0.35)] scale-[1.02]"
-                  : "bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40"
+                  ? "bg-slate-100 border-neon-400 shadow-[0_0_25px_rgba(37, 99, 235,0.35)] scale-[1.02]"
+                  : "bg-slate-100 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
               }`}
             >
               {/* Active Ambient Glow */}
@@ -196,15 +196,15 @@ export default function WorkflowPipelineVisualizer() {
                 <span className="text-[10px] font-mono font-bold text-neon-400 bg-neon-500/10 px-1.5 py-0.5 rounded border border-neon-500/20">
                   {node.number}
                 </span>
-                <span className="text-[10px] font-mono text-slate-300">
+                <span className="text-[10px] font-mono text-slate-600">
                   {node.latency}
                 </span>
               </div>
 
-              <h4 className="text-white font-semibold text-xs truncate mb-1">
+              <h4 className="text-slate-900 font-semibold text-xs truncate mb-1">
                 {node.name}
               </h4>
-              <p className="text-[11px] font-mono text-slate-300 truncate">
+              <p className="text-[11px] font-mono text-slate-600 truncate">
                 {node.tech}
               </p>
 
@@ -213,7 +213,7 @@ export default function WorkflowPipelineVisualizer() {
                 className={`mt-3 h-1 rounded-full transition-all duration-300 ${
                   isSelected || isCurrentlySimulating
                     ? "bg-gradient-to-r from-neon-400 to-neon-500 w-full"
-                    : "bg-slate-800 w-1/3 group-hover:w-2/3"
+                    : "bg-slate-100 w-1/3 group-hover:w-2/3"
                 }`}
               ></div>
             </button>
@@ -222,7 +222,7 @@ export default function WorkflowPipelineVisualizer() {
       </div>
 
       {/* Selected Node Deep-Dive Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 rounded-2xl bg-slate-900/90 border border-slate-800/90 shadow-2xl">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 rounded-2xl bg-white border border-slate-200 shadow-2xl">
         {/* Node Metadata & Architectural Specs */}
         <div className="lg:col-span-6 space-y-4">
           <div className="space-y-1.5">
@@ -233,33 +233,33 @@ export default function WorkflowPipelineVisualizer() {
               <span className="text-[11px] font-mono text-neon-400 bg-neon-500/10 px-2 py-0.5 rounded border border-neon-500/20">
                 ● {activeNode.status}
               </span>
-              <span className="text-[11px] font-mono text-slate-300">
-                Speed: <span className="text-white font-bold">{activeNode.latency}</span>
+              <span className="text-[11px] font-mono text-slate-600">
+                Speed: <span className="text-slate-900 font-bold">{activeNode.latency}</span>
               </span>
             </div>
 
-            <h3 className="font-heading text-xl font-bold text-white flex items-center gap-2">
+            <h3 className="font-heading text-xl font-bold text-slate-900 flex items-center gap-2">
               <span>{activeNode.name}</span>
             </h3>
-            <p className="text-xs font-mono text-neon-300">
+            <p className="text-xs font-mono text-neon-600">
               Tools: {activeNode.tech}
             </p>
           </div>
 
           <div className="space-y-2">
-            <h5 className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono">
+            <h5 className="text-xs font-bold text-slate-700 uppercase tracking-wider font-mono">
               What happens here
             </h5>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               {activeNode.description}
             </p>
           </div>
 
-          <div className="space-y-2 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div className="space-y-2 p-3.5 rounded-xl bg-slate-100 border border-slate-200">
             <div className="text-[11px] font-mono text-neon-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
               🛡️ If Something Goes Wrong
             </div>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-[11px] text-slate-600 leading-relaxed">
               {activeNode.reliability}
             </p>
           </div>
@@ -268,25 +268,25 @@ export default function WorkflowPipelineVisualizer() {
         {/* Live Payload Visualizer */}
         <div className="lg:col-span-6 flex flex-col justify-between space-y-2">
           <div className="flex items-center justify-between pb-1">
-            <div className="text-xs font-mono text-slate-300 flex items-center gap-2">
+            <div className="text-xs font-mono text-slate-600 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-neon-400"></span>
               <span>Live Example Data</span>
             </div>
             <button
               onClick={handleCopyPayload}
-              className="text-[10px] font-mono text-neon-400 hover:text-neon-300 bg-slate-950 border border-slate-800 hover:border-neon-500/40 px-2.5 py-1 rounded transition-colors"
+              className="text-[10px] font-mono text-neon-400 hover:text-neon-600 bg-slate-100 border border-slate-200 hover:border-neon-500/40 px-2.5 py-1 rounded transition-colors"
             >
               {copied ? "Copied ✓" : "Copy Payload"}
             </button>
           </div>
 
-          <div className="relative flex-1 bg-slate-950 border border-slate-800/80 rounded-xl p-4 font-mono text-[11px] text-slate-300 overflow-x-auto max-h-[260px] leading-relaxed shadow-inner">
-            <pre className="text-neon-300 whitespace-pre">
+          <div className="relative flex-1 bg-slate-100 border border-slate-200 rounded-xl p-4 font-mono text-[11px] text-slate-600 overflow-x-auto max-h-[260px] leading-relaxed shadow-inner">
+            <pre className="text-neon-600 whitespace-pre">
               {JSON.stringify(activeNode.payload, null, 2)}
             </pre>
           </div>
 
-          <div className="text-[10px] font-mono text-slate-400 text-right">
+          <div className="text-[10px] font-mono text-slate-500 text-right">
             Data check: Passed ✓
           </div>
         </div>

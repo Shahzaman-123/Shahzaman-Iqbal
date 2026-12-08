@@ -82,9 +82,9 @@ export default function ParticleIntro() {
       const size = Math.min(w, h) * 0.62;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = "#ff2a2a";
+      ctx.shadowColor = "#2563eb";
       ctx.shadowBlur = 32;
-      ctx.fillStyle = "#ff2a2a";
+      ctx.fillStyle = "#2563eb";
       ctx.font = `900 ${size * 0.92}px Anton, "Arial Narrow", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -113,7 +113,7 @@ export default function ParticleIntro() {
         const x = p.sx + (p.tx - p.sx) * e + Math.sin(now / 500 + p.drift) * wobble;
         const y = p.sy + (p.ty - p.sy) * e + Math.cos(now / 450 + p.drift) * wobble;
         ctx.globalAlpha = 0.35 + 0.65 * e;
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#2563eb";
         if (p.tri) {
           ctx.save();
           ctx.translate(x, y);

@@ -1,12 +1,12 @@
 /* Kinetic Hero — Cinematic Deconstruction restyle.
-   Dark editorial theme: near-black #050505, brand red accent #ff2a2a,
+   Light professional theme: white, brand blue accent #2563eb,
    film grain, cursor glow, particle intro, line-draw workflow diagram,
    giant outlined PORTFOLIO behind the portrait. CSS/GSAP-free motion
    (keyframes + pointer handlers). */
 
 :root {
-  --kinetic-acc: #ff2a2a;
-  --kinetic-bg: #050505;
+  --kinetic-acc: #2563eb;
+  --kinetic-bg: #ffffff;
 }
 
 /* ---------- Preloader: particle "S" + thin red progress bar ---------- */
@@ -35,7 +35,7 @@
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: #fff;
+  color: #0f172a;
 }
 .kinetic-loader-lbl {
   position: absolute;
@@ -43,7 +43,7 @@
   bottom: 58px;
   font-size: 11px;
   letter-spacing: 4px;
-  color: #c0c0c0;
+  color: #64748b;
   font-weight: 700;
 }
 .kinetic-loader-bar {
@@ -53,7 +53,7 @@
   height: 3px;
   background: var(--kinetic-acc);
   transition: width 0.2s ease;
-  box-shadow: 0 0 12px rgba(255, 42, 42, 0.8);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
 }
 
 /* ---------- Fixed overlays ---------- */
@@ -79,7 +79,7 @@
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 42, 42, 0.14), transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.10), transparent 65%);
   pointer-events: none;
   z-index: 1;
   transform: translate(-50%, -50%);
@@ -96,14 +96,14 @@
   flex-direction: column;
   z-index: 2;
   background: transparent;
-  color: #f2f2f2;
+  color: #0f172a;
 }
 
 .kinetic-kicker {
   margin-top: 9vh;
   font-size: 12px;
   letter-spacing: 5px;
-  color: #d4d4d4;
+  color: #64748b;
   font-weight: 700;
 }
 .kinetic-kicker em {
@@ -130,7 +130,7 @@
   font-family: "Caveat", "Segoe Script", cursive;
   font-size: clamp(30px, 4.5vw, 48px);
   font-weight: 700;
-  color: #fff;
+  color: #0f172a;
   display: inline-block;
   transform: rotate(-3deg) translateY(10px);
   opacity: 0;
@@ -160,7 +160,7 @@
   line-height: 0.8;
   letter-spacing: 0.01em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 42, 42, 0.5);
+  -webkit-text-stroke: 1.5px rgba(37, 99, 235, 0.45);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -184,7 +184,7 @@
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin-top: 10px;
-  color: #fff;
+  color: #0f172a;
 }
 .kinetic-row {
   display: block;
@@ -217,7 +217,7 @@
   color: var(--kinetic-acc);
 }
 .kinetic-ch-accent:hover {
-  color: #fff;
+  color: #0f172a;
 }
 
 /* ---------- Sub copy: one short line, bold and bright ---------- */
@@ -225,13 +225,13 @@
   margin-top: 18px;
   font-size: clamp(16px, 2vw, 21px);
   font-weight: 500;
-  color: #e6e6e6;
+  color: #475569;
   /* Wide enough for the one short sub line to sit on a single line. */
   max-width: 800px;
   line-height: 1.5;
 }
 .kinetic-sub b {
-  color: #fff;
+  color: #0f172a;
 }
 
 /* ---------- Magnetic CTA buttons ---------- */
@@ -255,15 +255,15 @@
 }
 .kinetic-btn-acc {
   background: var(--kinetic-acc);
-  color: #111;
+  color: #fff;
 }
 .kinetic-btn-acc:hover {
-  background: #ff5c5c;
+  background: #3b82f6;
 }
 .kinetic-btn-ghost {
   background: transparent;
-  color: #fff;
-  border: 1px solid #444;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
 }
 .kinetic-btn-ghost:hover {
   border-color: var(--kinetic-acc);
@@ -363,7 +363,7 @@
   border-radius: 18px;
   padding: 14px 14px 12px;
   text-align: center;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.08);
   transform: rotate(2deg);
   transition: transform 0.4s;
   will-change: transform;
@@ -397,7 +397,7 @@
 .kinetic-badge-sub {
   font-size: 11px;
   letter-spacing: 3px;
-  color: #a30000;
+  color: #1d4ed8;
   font-weight: 800;
   margin-top: 2px;
 }
@@ -408,21 +408,21 @@
   font-weight: 800;
   letter-spacing: 1px;
   margin-top: 10px;
-  color: #333;
+  color: #475569;
 }
 .kinetic-tag {
   position: absolute;
   left: -14px;
   bottom: 18px;
   background: var(--kinetic-acc);
-  color: #111;
+  color: #fff;
   font-weight: 900;
   font-size: 12px;
   letter-spacing: 1px;
   padding: 8px 12px;
   border-radius: 999px;
   transform: rotate(-4deg);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
   z-index: 2;
 }
 
@@ -445,7 +445,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #ff2a2a;
+  color: #2563eb;
   text-align: center;
 }
 @media (max-width: 640px) {
@@ -462,7 +462,7 @@
   display: flex;
   margin-top: auto;
   padding: 26px 0 20px;
-  border-top: 1px solid #222;
+  border-top: 1px solid #e2e8f0;
   flex-wrap: wrap;
   /* Paint above the decorative giant word (z-index 0) so the stat
      numbers stay readable even if the word's box ever reaches here. */
@@ -477,23 +477,23 @@
   font-size: 30px;
   font-weight: 900;
   display: block;
-  color: #fff;
+  color: #0f172a;
 }
 .kinetic-stats span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
-  color: #c0c0c0;
+  color: #64748b;
   text-transform: uppercase;
 }
 
 /* ---------- Marquee ---------- */
 .kinetic-marquee {
-  border-top: 1px solid #222;
-  border-bottom: 1px solid #222;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
   overflow: hidden;
   padding: 14px 0;
-  background: #0d0d0d;
+  background: #eff6ff;
   position: relative;
   z-index: 2;
 }
@@ -507,7 +507,7 @@
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 3px;
-  color: #ddd;
+  color: #334155;
   padding: 0 22px;
 }
 .kinetic-marquee-track span i {
