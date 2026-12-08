@@ -20,7 +20,7 @@ const STATS = [
 ];
 
 const WHATSAPP_AUDIT_URL =
-  "https://wa.me/923241736180?text=Hi%20Shahzaman%2C%20I%27d%20like%20to%20book%20a%20free%20audit";
+  "https://wa.me/923241736180?text=Hi%20Shahzaman%2C%20I%27d%20like%20to%20book%20a%20free%20check-up";
 
 function KineticLine({ text, accent = false, delay = 0 }) {
   return (
@@ -158,7 +158,7 @@ export default function KineticHero() {
                 onPointerMove={handleMagneticMove}
                 onPointerLeave={handleMagneticLeave}
               >
-                Book a free audit
+                Book a free check-up
               </a>
             </div>
           </div>

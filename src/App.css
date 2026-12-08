@@ -75,14 +75,15 @@
   transform: translateY(-2px);
 }
 
-/* Cinematic editorial headings — oversized condensed caps (Anton).
-   700 = synthetic bold on Anton (ships 400 only) — heavy, punchy. */
+/* Section headings — Inter semibold (600), light and professional.
+   Anton retired Dec 8, 2026: the condensed ultra-heavy caps looked
+   too heavy on phones. Inter is already loaded for the body. */
 .section-title {
-  font-family: "Anton", "Arial Narrow", "Impact", sans-serif;
-  font-weight: 700;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  line-height: 0.95;
+  line-height: 1.05;
   /* Big headings must always fit the viewport, never clip at the edge. */
   overflow-wrap: break-word;
   text-wrap: balance;

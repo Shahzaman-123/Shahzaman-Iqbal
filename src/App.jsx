@@ -50,19 +50,19 @@ CRITICAL RULES:
 Shahzaman's Technical Profile:
 - Full Name: Shahzaman Iqbal
 - Role: Backend Automation & Workflow Architect / Full-Stack AI Engineer
-- Core Expertise: n8n workflow architecture, GoHighLevel (GHL) CRM automation, Vapi & Retell AI voice agents, REST APIs, Webhooks, React.js, Python, JavaScript, Scraping & Data Enrichment (Apollo, Dripify, Bright Data).
+- Core Expertise: n8n (a tool that connects apps and automates tasks), GoHighLevel (a tool that keeps customer lists and follow-ups in one place), Vapi & Retell AI voice agents (AI helpers that answer phone calls), React.js, Python, JavaScript, and lead-finding tools (Apollo, Dripify, Bright Data — they find new customers).
 - Credentials & Certifications:
   1. Anthropic Academy Certified AI Engineer (Claude 101 Foundations & Building with Claude API)
   2. DataCrumbs N8N Chatbot Lab Masterclass Graduate
 - Production Portfolio & Web Applications:
   1. A2Z FIX (a2zfix.vercel.app) — Institute platform for Chip-Level Mobile Repairing with certificate verification & student portals.
   2. Decoria Store (decoria-store.vercel.app) — E-Commerce web app for home decor & cosmetics with dynamic product filtering & catalog integrations.
-  3. YouTube Data Extraction & Lead Enrichment Pipeline (n8n + JS).
-  4. AI Sales Closer + CRM Automation Agent (n8n + GHL).
-  5. 29+ autonomous AI agents & complex automated backend workflows built.
+  3. YouTube Lead Finder (finds new customers from YouTube videos, n8n + JS).
+  4. AI Sales Helper (replies to new leads at once and updates the customer list, n8n + GHL).
+  5. 29+ AI helpers and automated systems built.
 - Engagement & Pricing:
-  - Single Workflow Build: Starting at Rs. 10,000 (specific n8n workflow, automation pipeline, or standalone agent).
-  - Full System Architecture: Custom Quote for scaling agencies & enterprise brands.
+  - One System: Starting at Rs. 10,000 (one n8n system or one standalone AI helper).
+  - Full System (your whole business, done for you): Custom Quote.
 - Direct Channels:
   - WhatsApp: +92 324 1736180
   - LinkedIn: https://www.linkedin.com/in/shahzaman-iqbal-76172836a
@@ -336,7 +336,7 @@ export default function App() {
   const faqs = [
     {
       q: "What do you build with?",
-      a: "I build with n8n, GoHighLevel, AI voice helpers (Vapi and Retell), React websites, Python, and lead-finding tools (Apollo, Dripify, Bright Data)."
+      a: "I build with n8n (a tool that connects apps and automates tasks), GoHighLevel (a tool that keeps your customer list and follow-ups in one place), AI voice helpers (Vapi and Retell), React websites, Python, and lead-finding tools (Apollo, Dripify, Bright Data — they find new customers for you)."
     },
     {
       q: "Do you build websites too, or only automations?",
@@ -591,7 +591,7 @@ export default function App() {
                   Solar Copilot — Solar Feasibility &amp; Net Billing Quotes
                 </h4>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  A workspace for solar installers in Pakistan — it checks whether the grid can take a new system before any quote is made, then builds a clean PKR quote and tracks it from lead to NEPRA approval.
+                  A workspace for solar installers in Pakistan — it checks if the power grid can take a new system before any price is given, then builds a clean PKR price and tracks it from first contact to NEPRA (Pakistan's solar regulator) approval.
                 </p>
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
@@ -825,7 +825,7 @@ export default function App() {
         <div className="space-y-2 mb-10">
           <div className="section-label"><b>RESEARCH</b> OSF Preregistration</div>
           <h2 className="section-title text-3xl md:text-5xl text-slate-900">Research</h2>
-          <p className="text-slate-600 text-sm max-w-md">A preregistered benchmark experiment — the plan is public before the results exist.</p>
+          <p className="text-slate-600 text-sm max-w-md">A preregistered test (the full plan is shared in public before any results exist, so it can't change later).</p>
         </div>
 
         <div className="grid grid-cols-1 gap-6">
@@ -841,7 +841,7 @@ export default function App() {
                   Proactive Constraint Enforcement for Autonomous Agents — OSF Preregistration
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Preregistered benchmark experiment (OSF, Dec 2026): deterministic JSON-schema validation + finite state-machine layer between LLM agent action outputs and execution APIs, compared against vanilla ReAct and Reflexion-style recovery on the BFCL v3 multi-turn suite (200 tasks, 1,800 runs).
+                  Preregistered test (OSF, Dec 2026): a safety-check layer — fixed rules (JSON-schema checks and a step-by-step state machine) that check every AI action before it runs — placed between the AI's decisions and the tools it uses, compared with plain ReAct and Reflexion-style self-fixing on the BFCL v3 test set (200 tasks, 1,800 runs).
                 </p>
                 <p className="text-xs font-mono text-slate-500 leading-relaxed">
                   Iqbal, S. (2026, December 6). Proactive Constraint Enforcement for Autonomous Agents. https://doi.org/10.17605/OSF.IO/XK6AY
@@ -971,7 +971,7 @@ export default function App() {
                 <div className="text-xs font-mono text-neon-400 uppercase tracking-wider font-bold">Automation</div>
                 <h4 className="text-slate-900 font-semibold text-base group-hover:text-neon-600 transition-colors">n8n &amp; GoHighLevel</h4>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  Connects your apps so work moves by itself — leads, messages, and bookings, all in one flow.
+                  n8n (a tool that connects apps) and GoHighLevel (a tool that keeps your customers and follow-ups in one place) connect your apps, so work moves by itself — leads, messages, and bookings, all in one flow.
                 </p>
               </div>
             </div>
@@ -1010,7 +1010,7 @@ export default function App() {
                 <div className="text-xs font-mono text-neon-400 uppercase tracking-wider font-bold">Websites &amp; Apps</div>
                 <h4 className="text-slate-900 font-semibold text-base group-hover:text-neon-600 transition-colors">React / Vite / Python / APIs</h4>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  Custom websites and apps, built to fit your business exactly.
+                  Custom websites and apps — plus the links (APIs) that connect them to your other tools — built to fit your business exactly.
                 </p>
               </div>
             </div>
@@ -1233,7 +1233,7 @@ export default function App() {
               Want Your Boring Work Done for You?
             </h2>
             <p className="font-mono text-[11px] tracking-[0.3em] text-neon-400 uppercase">
-              Every workflow, a purpose.
+              Every step has a purpose.
             </p>
             <p className="text-slate-600 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
               Tell me about your work. I'll show you what a smart system can do.

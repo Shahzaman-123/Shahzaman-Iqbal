@@ -40,7 +40,7 @@ export default function ParticleIntro() {
       off.height = size;
       const octx = off.getContext("2d");
       octx.fillStyle = "#fff";
-      octx.font = `900 ${size * 0.92}px Anton, "Arial Narrow", sans-serif`;
+      octx.font = `700 ${size * 0.92}px Inter, "Arial Narrow", sans-serif`;
       octx.textAlign = "center";
       octx.textBaseline = "middle";
       octx.fillText("S", size / 2, size / 2 + size * 0.03);
@@ -85,7 +85,7 @@ export default function ParticleIntro() {
       ctx.shadowColor = "#2563eb";
       ctx.shadowBlur = 32;
       ctx.fillStyle = "#2563eb";
-      ctx.font = `900 ${size * 0.92}px Anton, "Arial Narrow", sans-serif`;
+      ctx.font = `700 ${size * 0.92}px Inter, "Arial Narrow", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("S", w / 2, h / 2 + size * 0.03);
@@ -142,7 +142,7 @@ export default function ParticleIntro() {
 
     resize();
     window.addEventListener("resize", resize);
-    // Re-sample once webfonts arrive so the S uses Anton when available.
+    // Re-sample once webfonts arrive so the S uses Inter when available.
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (alive) build(window.innerWidth, window.innerHeight);

@@ -85,13 +85,13 @@ export default function Blog() {
         </div>
         <div className="mt-12 p-6 rounded-2xl bg-slate-50 border border-neon-500/30 text-center space-y-3">
           <h3 className="font-heading text-slate-900 font-bold text-lg">
-            Want your business codified?
+            Want your work turned into a system?
           </h3>
           <p className="text-slate-600 text-sm">
             Tell me about your work. I&rsquo;ll show you what a smart system can do.
           </p>
           <a
-            href="https://wa.me/923241736180?text=Hi%20Shahzaman%2C%20I%20read%20your%20blog%20and%20want%20my%20business%20codified"
+            href="https://wa.me/923241736180?text=Hi%20Shahzaman%2C%20I%20read%20your%20blog%20and%20want%20my%20work%20turned%20into%20a%20system"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 bg-neon-500 hover:bg-neon-400 text-white text-sm font-bold px-6 py-3 rounded-xl transition-all duration-300 shadow-[0_0_30px_rgba(37,99,235,0.25)] hover:scale-105"

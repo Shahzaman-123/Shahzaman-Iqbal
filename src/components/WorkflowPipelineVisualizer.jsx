@@ -270,13 +270,13 @@ export default function WorkflowPipelineVisualizer() {
           <div className="flex items-center justify-between pb-1">
             <div className="text-xs font-mono text-slate-600 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-neon-400"></span>
-              <span>Live Example Data</span>
+              <span>Live Example Data — what the system sends</span>
             </div>
             <button
               onClick={handleCopyPayload}
               className="text-[10px] font-mono text-neon-400 hover:text-neon-600 bg-slate-100 border border-slate-200 hover:border-neon-500/40 px-2.5 py-1 rounded transition-colors"
             >
-              {copied ? "Copied ✓" : "Copy Payload"}
+              {copied ? "Copied ✓" : "Copy data"}
             </button>
           </div>
 
@@ -287,7 +287,7 @@ export default function WorkflowPipelineVisualizer() {
           </div>
 
           <div className="text-[10px] font-mono text-slate-500 text-right">
-            Data check: Passed ✓
+            Data check: OK ✓
           </div>
         </div>
       </div>

@@ -58,7 +58,7 @@ export default function VideoBreakdowns({ videos = [] }) {
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div className="space-y-2">
-          <div className="section-label"><b>03</b> From Raw to Real</div>
+          <div className="section-label"><b>03</b> Real Systems on Video</div>
           <h2 className="section-title text-3xl md:text-5xl text-slate-900">
             Watch How It Works
           </h2>

@@ -155,7 +155,8 @@
   top: 42%;
   transform: translateY(-50%);
   z-index: 0;
-  font-family: "Anton", "Arial Narrow", "Impact", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 600;
   font-size: clamp(64px, 7.2vw, 140px);
   line-height: 0.8;
   letter-spacing: 0.01em;
@@ -173,14 +174,14 @@
   to { opacity: 1; transform: translateY(-50%) scale(1); }
 }
 
-/* ---------- Kinetic headline (condensed caps, Anton) ---------- */
+/* ---------- Hero headline (Inter semibold, 600) ---------- */
 .kinetic-title {
-  font-family: "Anton", "Arial Narrow", "Impact", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-size: clamp(44px, 11vw, 132px);
-  line-height: 0.92;
-  /* Anton ships only weight 400 — 700 makes browsers render it heavier
-     (synthetic bold), so the headline feels heavy and punchy. */
-  font-weight: 700;
+  line-height: 1.0;
+  /* Inter semibold (600) — clearly lighter than the old Anton caps,
+     which the owner found too heavy (Dec 8, 2026). */
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin-top: 10px;
@@ -526,7 +527,7 @@
     right: auto;
     top: calc(100% + 16px);
     transform: translate(-50%, 0);
-    /* Small enough to fit even in the wide fallback font (no Anton). */
+    /* Small enough to fit even in the wide fallback font. */
     font-size: clamp(44px, 5vw, 72px);
   }
   @keyframes kinetic-word-in {

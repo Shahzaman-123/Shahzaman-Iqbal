@@ -140,7 +140,7 @@ export default function DeconstructionSequence() {
       <div className="relative max-w-6xl w-full mx-auto px-6 pt-16 pb-8">
         <div className="space-y-2">
           <div className="section-label">
-            <b>INTERLUDE</b> How It Works
+            <b>INSIDE</b> How It Works
           </div>
           <h2 className="section-title text-3xl md:text-5xl text-slate-900">
             Taken Apart. Then Reborn.
@@ -240,7 +240,7 @@ export default function DeconstructionSequence() {
           </div>
 
           <p className="relative text-center font-mono text-[10px] tracking-[0.3em] text-slate-500 uppercase mt-6 hidden md:block">
-            Scroll — the workflow comes apart, then back together
+            Scroll — the system comes apart, then back together
           </p>
         </div>
       </div>
