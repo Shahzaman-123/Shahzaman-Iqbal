@@ -16,6 +16,7 @@ import DeconstructionSequence from "./components/DeconstructionSequence";
 import RoiCalculator from "./components/RoiCalculator";
 import KineticHero from "./components/KineticHero";
 import Blog from "./components/Blog";
+import BookCall from "./components/BookCall";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -513,9 +514,7 @@ export default function App() {
             LinkedIn
           </a>
           <a
-            href="https://wa.me/923241736180"
-            target="_blank"
-            rel="noreferrer"
+            href="#/book"
             className="inline-flex items-center justify-center bg-neon-500 hover:bg-neon-400 text-white text-xs font-bold uppercase tracking-wide px-3 sm:px-4 py-2 rounded-lg transition-all duration-300 shadow-[0_0_20px_rgba(37, 99, 235,0.2)] hover:shadow-[0_0_35px_rgba(37, 99, 235,0.3)] whitespace-nowrap"
           >
             Book a Call
@@ -1175,6 +1174,9 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Book a call — page lives at #/book, teaser section on the homepage */}
+      <BookCall />
 
       {/* Frequently Asked Questions (Accordion) */}
       <section className="max-w-6xl w-full mx-auto px-6 py-16 border-b border-slate-200 gsap-reveal opacity-0 translate-y-10">
