@@ -1,6 +1,6 @@
 // Blog posts for the portfolio — mirrors Asim's blog on his own site.
 // To add a post: copy the object below, change the slug/title/content.
-// The article URL is https://shahzamaniqbal.vercel.app/#/blog/<slug>
+// The article URL is https://shahzamaniqbal.vercel.app/blog/<slug>
 
 export const BLOG_POSTS = [
   {

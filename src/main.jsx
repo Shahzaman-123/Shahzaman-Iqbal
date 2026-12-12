@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './App.css'
 import App from './App.jsx'
+import { redirectLegacyHash } from './router.js'
+
+// Old shared hash links (#/book, #/blog/<slug>) -> clean paths.
+redirectLegacyHash()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

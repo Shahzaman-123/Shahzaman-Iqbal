@@ -17,6 +17,7 @@ import RoiCalculator from "./components/RoiCalculator";
 import KineticHero from "./components/KineticHero";
 import Blog from "./components/Blog";
 import BookCall from "./components/BookCall";
+import { useRoute, linkProps } from "./router";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,6 +80,20 @@ Tone & Formatting:
 
 export default function App() {
   const containerRef = useRef(null);
+  const route = useRoute();
+
+  // Scroll follows the URL: a new page starts at the top; a home section
+  // anchor (/#portfolio etc.) scrolls to that section once it renders.
+  useEffect(() => {
+    if (route.name === "home" && window.location.hash.length > 1) {
+      const id = window.location.hash.slice(1);
+      const t = setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+      }, 60);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [route.name, route.slug]);
 
   // Video Management & Admin Modal State
   const [videos, setVideos] = useState(DEFAULT_VIDEOS);
@@ -253,7 +268,7 @@ export default function App() {
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [route.name]);
 
   // Groq API Call Handler & Firebase Firestore Logger
   const handleSendMessage = async (e) => {
@@ -494,13 +509,16 @@ export default function App() {
 
       {/* Header — floating pill nav, centred at the top (reference video) */}
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-3xl px-5 py-3 flex justify-between items-center rounded-full border border-slate-200 bg-slate-100 backdrop-blur-xl shadow-[0_10px_40px_rgba(15,23,42,0.15)]">
-        <div className="font-heading text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+        <a
+          {...linkProps("/")}
+          className="font-heading text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2"
+        >
           <span>Shahzaman</span>
           <span className="w-2 h-2 rounded-full bg-neon-400 animate-pulse"></span>
-        </div>
+        </a>
         <div className="flex items-center gap-3">
           <a
-            href="#blog"
+            {...linkProps("/blog")}
             className="hidden sm:inline-flex items-center justify-center text-xs font-semibold tracking-wide text-slate-600 hover:text-slate-900 uppercase px-2 py-2 transition-colors whitespace-nowrap"
           >
             Blog
@@ -514,7 +532,7 @@ export default function App() {
             LinkedIn
           </a>
           <a
-            href="#/book"
+            {...linkProps("/book")}
             className="inline-flex items-center justify-center bg-neon-500 hover:bg-neon-400 text-white text-xs font-bold uppercase tracking-wide px-3 sm:px-4 py-2 rounded-lg transition-all duration-300 shadow-[0_0_20px_rgba(37, 99, 235,0.2)] hover:shadow-[0_0_35px_rgba(37, 99, 235,0.3)] whitespace-nowrap"
           >
             Book a Call
@@ -525,6 +543,8 @@ export default function App() {
       {/* Spacer for the fixed floating nav */}
       <div className="h-[76px] shrink-0" aria-hidden="true" />
 
+      {route.name === "home" && (
+        <>
       {/* Kinetic Hero — approved Nov 5, 2026 (dark luxury, neon #2563eb) */}
       <KineticHero />
 
@@ -1043,7 +1063,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Blog — posts live at #blog, articles at #/blog/<slug> */}
+      {/* Blog — list section here, articles at /blog/<slug> */}
       <Blog />
 
       {/* About Section */}
@@ -1175,7 +1195,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Book a call — page lives at #/book, teaser section on the homepage */}
+      {/* Book a call — page lives at /book, teaser section on the homepage */}
       <BookCall />
 
       {/* Frequently Asked Questions (Accordion) */}
@@ -1267,6 +1287,22 @@ export default function App() {
           </div>
         </div>
       </section>
+
+        </>
+      )}
+
+      {route.name === "book" && <BookCall page />}
+      {route.name === "blog" && <Blog standalone />}
+      {route.name === "article" && <Blog slug={route.slug} standalone />}
+      {route.name === "notfound" && (
+        <section className="max-w-3xl w-full mx-auto px-6 py-16 text-center space-y-4">
+          <h1 className="font-heading text-3xl font-bold text-slate-900">Page not found</h1>
+          <p className="text-slate-600 text-sm">That link does not exist on this site.</p>
+          <a {...linkProps("/")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-neon-400 hover:text-neon-600">
+            ← Back to site
+          </a>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="max-w-6xl w-full mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-slate-200 text-xs text-slate-500">

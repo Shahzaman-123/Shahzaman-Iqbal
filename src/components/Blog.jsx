@@ -1,74 +1,42 @@
-import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { BLOG_POSTS } from "../constants/blog";
+import { navigate, linkProps } from "../router";
 
 // Blog — same pattern as the other sections: light, blue #2563eb accents.
-// List lives at #blog. An open post uses a hash route so its URL is
-// shareable: https://shahzamaniqbal.vercel.app/#/blog/<slug>
-// No router in this app, so the hash is the route.
+// Real routes: list at /blog, article at /blog/<slug> (shareable, and
+// refresh stays on the article). On the homepage the list renders as a
+// section; `standalone` renders it as its own page.
 
-function postFromHash() {
-  const hash = window.location.hash || "";
-  const match = hash.match(/^#\/blog\/([\w-]+)/);
-  if (!match) return null;
-  return BLOG_POSTS.find((p) => p.slug === match[1]) || null;
-}
+export default function Blog({ slug = null, standalone = false }) {
+  const activePost = slug
+    ? BLOG_POSTS.find((p) => p.slug === slug) || null
+    : null;
 
-export default function Blog() {
-  const [activePost, setActivePost] = useState(() => postFromHash());
+  const openPost = (post) => navigate(`/blog/${post.slug}`);
 
-  useEffect(() => {
-    const onHashChange = () => setActivePost(postFromHash());
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  // Whenever an article opens — by clicking a card or by loading its
-  // #/blog/<slug> link directly — bring the article into view. (The
-  // article replaces the list mid-page, so without this a direct link
-  // would land the visitor on the hero instead.)
-  // Instant scroll, repeated a few times: the hero preloader, font
-  // loading and the pinned Deconstruction section all shift layout in
-  // the first seconds, and a single early smooth scroll gets lost.
-  // Any manual scroll by the visitor cancels the remaining attempts.
-  useEffect(() => {
-    if (!activePost) return;
-    const scroll = () => {
-      document.getElementById("blog-article")?.scrollIntoView({ behavior: "auto", block: "start" });
-    };
-    const timers = [60, 1200, 3000, 5000].map((ms) => setTimeout(scroll, ms));
-    const cancel = () => timers.forEach(clearTimeout);
-    window.addEventListener("wheel", cancel, { once: true, passive: true });
-    window.addEventListener("touchstart", cancel, { once: true, passive: true });
-    return () => {
-      cancel();
-      window.removeEventListener("wheel", cancel);
-      window.removeEventListener("touchstart", cancel);
-    };
-  }, [activePost]);
-
-  const openPost = (post) => {
-    window.location.hash = `/blog/${post.slug}`;
-    setActivePost(post);
-  };
-
-  const closePost = () => {
-    window.location.hash = "blog";
-    setActivePost(null);
-    document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" });
-  };
+  if (slug && !activePost) {
+    return (
+      <section className="max-w-3xl w-full mx-auto px-6 py-16 text-center space-y-4">
+        <h1 className="font-heading text-3xl font-bold text-slate-900">Post not found</h1>
+        <p className="text-slate-600 text-sm">That article link does not exist.</p>
+        <a {...linkProps("/blog")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-neon-400 hover:text-neon-600">
+          ← All posts
+        </a>
+      </section>
+    );
+  }
 
   // Full-article view
   if (activePost) {
     return (
       <section id="blog-article" className="max-w-3xl w-full mx-auto px-6 py-16">
-        <button
-          onClick={closePost}
+        <a
+          {...linkProps("/blog")}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-neon-400 hover:text-neon-600 transition-colors mb-8"
         >
           ← All posts
-        </button>
+        </a>
         <div className="font-mono text-[10px] tracking-[0.3em] text-slate-500 uppercase mb-3">
           Blog // {activePost.date} · {activePost.readTime}
         </div>
@@ -107,7 +75,7 @@ export default function Blog() {
   return (
     <section
       id="blog"
-      className="max-w-6xl w-full mx-auto px-6 py-16 border-b border-slate-200 gsap-reveal opacity-0 translate-y-10"
+      className={`max-w-6xl w-full mx-auto px-6 py-16 border-b border-slate-200${standalone ? "" : " gsap-reveal opacity-0 translate-y-10"}`}
     >
       <div className="space-y-2 mb-10">
         <div className="section-label">

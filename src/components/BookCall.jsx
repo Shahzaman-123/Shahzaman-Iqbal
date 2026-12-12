@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { navigate, linkProps } from "../router";
 
-// Book a call — same pattern as Blog: no router in this app, so the hash
-// is the route. The page lives at #/book (shareable):
-// https://shahzamaniqbal.vercel.app/#/book
-// Closed, it renders a compact teaser section. Open, it renders the full
-// booking page (value first, then the call options and the form), modelled
-// on asimyaqoob.com/book. Booking itself needs no account and no payment:
-// the form composes a prefilled WhatsApp message and opens wa.me — the
-// same booking flow the site already uses everywhere else.
+// Book a call — real route: the page lives at /book (shareable, and
+// refresh stays on the booking page):
+// https://shahzamaniqbal.vercel.app/book
+// As a homepage section it renders a compact teaser; with `page` it
+// renders the full booking page (value first, then the call options and
+// the form), modelled on asimyaqoob.com/book. Booking itself needs no
+// account and no payment: the form composes a prefilled WhatsApp message
+// and opens wa.me — the same booking flow the site already uses
+// everywhere else.
 
 const WA_NUMBER = "923241736180";
 
@@ -35,13 +37,8 @@ const CALL_OPTIONS = [
   },
 ];
 
-function bookFromHash() {
-  const hash = window.location.hash || "";
-  return hash === "#/book" || hash === "#book";
-}
-
-export default function BookCall() {
-  const [isOpen, setIsOpen] = useState(() => bookFromHash());
+export default function BookCall({ page = false }) {
+  const isOpen = page;
   const [callLength, setCallLength] = useState("30");
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -53,44 +50,7 @@ export default function BookCall() {
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const onHashChange = () => setIsOpen(bookFromHash());
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  // Same scroll fix as the Blog article view: when the booking page opens
-  // — by clicking a button or by loading its #/book link directly — bring
-  // it into view. Instant scroll, repeated a few times: the hero
-  // preloader, font loading and the pinned Deconstruction section all
-  // shift layout in the first seconds, and a single early smooth scroll
-  // gets lost. Any manual scroll by the visitor cancels the rest.
-  useEffect(() => {
-    if (!isOpen) return;
-    const scroll = () => {
-      document.getElementById("book-page")?.scrollIntoView({ behavior: "auto", block: "start" });
-    };
-    const timers = [60, 1200, 3000, 5000].map((ms) => setTimeout(scroll, ms));
-    const cancel = () => timers.forEach(clearTimeout);
-    window.addEventListener("wheel", cancel, { once: true, passive: true });
-    window.addEventListener("touchstart", cancel, { once: true, passive: true });
-    return () => {
-      cancel();
-      window.removeEventListener("wheel", cancel);
-      window.removeEventListener("touchstart", cancel);
-    };
-  }, [isOpen]);
-
-  const openPage = () => {
-    window.location.hash = "/book";
-    setIsOpen(true);
-  };
-
-  const closePage = () => {
-    window.location.hash = "";
-    setIsOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const openPage = () => navigate("/book");
 
   const todayISO = new Date().toISOString().slice(0, 10);
 
@@ -120,12 +80,12 @@ export default function BookCall() {
   if (isOpen) {
     return (
       <section id="book-page" className="max-w-3xl w-full mx-auto px-6 py-16">
-        <button
-          onClick={closePage}
+        <a
+          {...linkProps("/")}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-neon-400 hover:text-neon-600 transition-colors mb-8"
         >
           ← Back to site
-        </button>
+        </a>
         <div className="font-mono text-[10px] tracking-[0.3em] text-slate-500 uppercase mb-3">
           Book a call // Free consultation
         </div>
